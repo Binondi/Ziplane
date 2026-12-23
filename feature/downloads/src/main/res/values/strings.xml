@@ -1,0 +1,118 @@
+<resources>
+    <string name="downloads_title">Ziplane</string>
+    <string name="downloads_subtitle_count">%1$d downloads organized</string>
+    <string name="downloads_open_browser">Open browser</string>
+    <string name="downloads_sort_filter">Sort and filter</string>
+    <string name="downloads_properties_title">Properties</string>
+    <string name="downloads_prop_name">Name</string>
+    <string name="downloads_prop_link">Download link</string>
+    <string name="downloads_prop_path">Path</string>
+    <string name="downloads_prop_resume">Resume</string>
+    <string name="downloads_prop_resume_yes">Yes</string>
+    <string name="downloads_prop_resume_no">No</string>
+    <string name="downloads_prop_size">Size</string>
+    <string name="downloads_prop_finished">Finished</string>
+    <string name="downloads_prop_speed">Average speed</string>
+    <string name="downloads_prop_total_speed">Total speed (all segments)</string>
+    <string name="downloads_prop_copy">Copy</string>
+    <string name="downloads_prop_copied">Copied to clipboard</string>
+    <string name="downloads_prop_date_added">Date added</string>
+    <string name="downloads_speed_avg_total">Avg %1$s · Total %2$s</string>
+    <string name="downloads_create_task">Add Download</string>
+    <string name="downloads_prop_md5">MD5 checksum</string>
+    <string name="downloads_prop_sha256">SHA-256 checksum</string>
+    <string name="downloads_prop_calculate">CALCULATE</string>
+    <string name="downloads_prop_calculating">Calculating…</string>
+    <string name="downloads_prop_file_missing">File not found</string>
+    <string name="downloads_prop_close">CLOSE</string>
+    <string name="downloads_resume_tag">(Resume: %1$s)</string>
+    <string name="downloads_tab_all">All</string>
+    <string name="downloads_tab_active">Active</string>
+    <string name="downloads_tab_done">Done</string>
+
+    <string name="downloads_search_hint">Search downloads…</string>
+    <string name="downloads_search_open">Search</string>
+    <string name="downloads_search_clear">Clear search</string>
+    <string name="downloads_search_close">Close search</string>
+
+    <string name="downloads_sort_label">Sort: %1$s</string>
+    <string name="downloads_sort_newest">Newest</string>
+    <string name="downloads_sort_oldest">Oldest</string>
+    <string name="downloads_sort_name">Name (A–Z)</string>
+    <string name="downloads_sort_size">Size</string>
+    <string name="downloads_sort_progress">Progress</string>
+
+    <string name="downloads_category_all">All types</string>
+    <string name="downloads_category_video">Video</string>
+    <string name="downloads_category_audio">Audio</string>
+    <string name="downloads_category_documents">Documents</string>
+    <string name="downloads_category_archives">Archives</string>
+    <string name="downloads_category_apps">Apps</string>
+    <string name="downloads_category_images">Images</string>
+    <string name="downloads_category_other">Other</string>
+
+    <string name="downloads_status_queued">Queued</string>
+    <string name="downloads_status_scheduled">Scheduled</string>
+    <string name="downloads_status_waiting_network">Waiting for network</string>
+    <string name="downloads_status_running">Downloading</string>
+    <string name="downloads_status_paused">Paused</string>
+    <string name="downloads_status_completed">Completed</string>
+    <string name="downloads_status_failed">Failed</string>
+    <string name="downloads_status_cancelled">Cancelled</string>
+
+    <string name="downloads_selected_count">%1$d selected</string>
+    <string name="downloads_select_all">Select all</string>
+    <string name="downloads_clear_selection">Clear selection</string>
+    <string name="downloads_more_options">More options</string>
+
+    <string name="downloads_action_open">Open</string>
+    <string name="downloads_action_share">Share</string>
+    <string name="downloads_action_rename">Rename</string>
+    <string name="downloads_action_delete">Delete</string>
+    <string name="downloads_action_pause">Pause</string>
+    <string name="downloads_action_resume">Resume</string>
+    <string name="downloads_action_retry">Retry</string>
+    <string name="downloads_action_redownload">Redownload</string>
+    <string name="downloads_action_refresh_link">Refresh link</string>
+    <string name="downloads_action_refresh_in_browser">Refresh link in browser</string>
+    <string name="downloads_add_download">Add download</string>
+    <string name="downloads_refresh_link_title">Refresh download link</string>
+    <string name="downloads_refresh_link_label">New URL</string>
+    <string name="downloads_action_cancel">Cancel</string>
+    <string name="downloads_action_save">Save</string>
+    <string name="downloads_action_dismiss">Dismiss</string>
+    <string name="downloads_action_clear_filters">Clear filters</string>
+
+    <string name="downloads_rename_title">Rename file</string>
+    <string name="downloads_rename_label">File name</string>
+    <string name="downloads_delete_title_single">Delete download?</string>
+    <string name="downloads_delete_title_multi">Delete %1$d downloads?</string>
+    <string name="downloads_delete_file_checkbox">Also delete downloaded file(s) from storage</string>
+
+    <string name="downloads_details_title">Download details</string>
+    <string name="downloads_details_status">Status</string>
+    <string name="downloads_details_size">Size</string>
+    <string name="downloads_details_speed">Speed</string>
+    <string name="downloads_details_eta">Time left</string>
+    <string name="downloads_details_connections">Connections</string>
+    <string name="downloads_details_host">Source host</string>
+    <string name="downloads_details_segments_title">Segments (%1$d)</string>
+    <string name="downloads_details_segments_empty">Single-stream or no active segment breakdown available.</string>
+    <string name="downloads_details_segment_label">Segment %1$d</string>
+    <string name="downloads_details_segment_range">%1$s – %2$s (%3$d%%)</string>
+
+    <string name="downloads_empty_title">No tasks in this list</string>
+    <string name="downloads_empty_subtitle">Tap</string>
+    <string name="downloads_empty_subtitle_end">to start downloading</string>
+    <string name="downloads_empty_active_title">No active downloads</string>
+    <string name="downloads_empty_active_subtitle">All queued downloads are paused or finished.</string>
+    <string name="downloads_empty_done_title">No completed downloads</string>
+    <string name="downloads_empty_done_subtitle">Finished downloads will show up here.</string>
+    <string name="downloads_empty_filtered_title">No matching downloads</string>
+    <string name="downloads_empty_filtered_subtitle">Try changing your search query or category filter.</string>
+
+    <string name="downloads_meta_separator"> · </string>
+    <string name="downloads_size_unknown">Unknown size</string>
+    <string name="downloads_eta_left">%1$s left</string>
+</resources>
+

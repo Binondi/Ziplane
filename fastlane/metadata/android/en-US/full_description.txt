@@ -1,0 +1,14 @@
+Ziplane is a free and open-source Android download manager with a built-in ad-blocking browser.
+
+Features:
+- Segmented HTTP downloads (1 to 16 parts, default 8) with resume, dynamic work-stealing, and auto-retry (default 3)
+- Persistent download history and partial segment recovery across restarts and reboots
+- Unencrypted HLS stream detection, parallel segment download, and merging
+- User-initiated data transfer jobs on Android 14+ and foreground service on older versions
+- Pause/Resume/Cancel notifications, queue limit, Wi-Fi-only mode, speed limit, and scheduling
+- Security-hardened WebView browser with tabs, private tabs, bookmarks, history, desktop mode, popup blocker, and long-press menu
+- EasyList, EasyPrivacy, and additional public FOSS filter lists with an in-app filter manager and manual rules
+- Minimal sharp-edged B&W default theme with bright accent options, light/dark/system modes, backup/restore, and OEM battery guides
+
+No ads, no analytics, no Firebase, and no Google Play Services.
+DRM/encrypted stream bypassing and YouTube downloading are intentionally unsupported.

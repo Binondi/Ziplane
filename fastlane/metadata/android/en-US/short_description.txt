@@ -1,0 +1,1 @@
+Open-source download manager with a built-in ad-blocking private browser.

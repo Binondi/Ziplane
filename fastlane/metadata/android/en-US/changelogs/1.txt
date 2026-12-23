@@ -1,0 +1,7 @@
+Initial release of Ziplane:
+- Segmented HTTP download engine (1–16 parts, default 8) with resume and auto-retry
+- Persistent download history and segment recovery
+- Unencrypted HLS stream support
+- Built-in ad-blocking WebView browser with popup blocker and media detection
+- Minimal sharp-edged B&W default UI with bright accent theme options
+- Reproducible release build configuration
