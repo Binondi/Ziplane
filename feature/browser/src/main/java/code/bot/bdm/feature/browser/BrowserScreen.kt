@@ -4,7 +4,9 @@ import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.net.http.SslError
 import android.os.Handler
 import android.os.Looper
@@ -94,6 +96,10 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -176,6 +182,7 @@ fun BrowserScreen(
     val favicons = remember { mutableStateMapOf<String, Bitmap>() }
     val faviconsByHost = remember { mutableStateMapOf<String, Bitmap>() }
     val addressFocusRequester = remember { FocusRequester() }
+    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state) {
         sessionStore.save(state)
@@ -239,6 +246,21 @@ fun BrowserScreen(
                 onUnsafeSchemeBlocked = {
                     bannerMessage = context.getString(R.string.browser_unsafe_scheme_blocked)
                 },
+                onExternalAppRequested = { externalUrl ->
+                    scope.launch {
+                        val result = snackbarHostState.showSnackbar(
+                            message = context.getString(R.string.browser_external_app_prompt),
+                            actionLabel = context.getString(R.string.browser_external_app_open),
+                            withDismissAction = true,
+                            duration = SnackbarDuration.Long,
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            if (!launchExternalAppUrl(context, externalUrl)) {
+                                bannerMessage = context.getString(R.string.browser_external_app_failed)
+                            }
+                        }
+                    }
+                },
                 onDownload = { request ->
                     onDownloadIntercepted(request)
                 },
@@ -247,16 +269,37 @@ fun BrowserScreen(
                         detectedMedia = MediaDetector.addDetectedItem(detectedMedia, item)
                     }
                 },
-                onPopupRequested = { url ->
+                onPopupRequested = { url, isUserGesture ->
                     if (!BrowserUrlUtils.isAllowedScheme(url)) {
-                        bannerMessage = context.getString(R.string.browser_unsafe_scheme_blocked)
+                        if (isExternalAppScheme(url)) {
+                            scope.launch {
+                                val result = snackbarHostState.showSnackbar(
+                                    message = context.getString(R.string.browser_external_app_prompt),
+                                    actionLabel = context.getString(R.string.browser_external_app_open),
+                                    withDismissAction = true,
+                                    duration = SnackbarDuration.Long,
+                                )
+                                if (result == SnackbarResult.ActionPerformed) {
+                                    if (!launchExternalAppUrl(context, url)) {
+                                        bannerMessage = context.getString(R.string.browser_external_app_failed)
+                                    }
+                                }
+                            }
+                        } else {
+                            bannerMessage = context.getString(R.string.browser_unsafe_scheme_blocked)
+                        }
+                    } else if (blockPopupsEnabled && isSuspiciousAdPopupUrl(url)) {
+                        return@createConfiguredWebView
                     } else {
                         val popupHost = try {
                             URI(url).host?.lowercase().orEmpty()
                         } catch (_: Exception) {
                             ""
                         }
-                        if (!blockPopupsEnabled || (popupHost.isNotEmpty() && popupHost in allowedPopupHosts)) {
+                        val allowOpen = !blockPopupsEnabled ||
+                            isUserGesture ||
+                            (popupHost.isNotEmpty() && popupHost in allowedPopupHosts)
+                        if (allowOpen) {
                             state = BrowserStateManager.openTab(
                                 state = state,
                                 url = url,
@@ -393,6 +436,7 @@ fun BrowserScreen(
     ) {
         Scaffold(
             modifier = modifier.fillMaxSize(),
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             floatingActionButton = {
                 if (captureMediaEnabled && detectedMedia.isNotEmpty()) {
                     ExtendedFloatingActionButton(
@@ -1675,9 +1719,10 @@ private fun createConfiguredWebView(
     onIconReceived: (Bitmap?) -> Unit,
     onSslErrorBlocked: () -> Unit,
     onUnsafeSchemeBlocked: () -> Unit,
+    onExternalAppRequested: (String) -> Unit,
     onDownload: (BrowserDownloadRequest) -> Unit,
     onMediaDetected: (DetectedMediaItem) -> Unit,
-    onPopupRequested: (String) -> Unit,
+    onPopupRequested: (String, Boolean) -> Unit,
     onContextMenu: (BrowserContextMenuTarget) -> Unit,
 ): WebView {
     return WebView(context).apply {
@@ -1723,11 +1768,16 @@ private fun createConfiguredWebView(
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val url = request.url.toString()
-                return if (BrowserUrlUtils.isAllowedScheme(url)) {
-                    false
-                } else {
-                    onUnsafeSchemeBlocked()
-                    true
+                return when {
+                    BrowserUrlUtils.isAllowedScheme(url) -> false
+                    isExternalAppScheme(url) -> {
+                        onExternalAppRequested(url)
+                        true
+                    }
+                    else -> {
+                        onUnsafeSchemeBlocked()
+                        true
+                    }
                 }
             }
 
@@ -1772,7 +1822,7 @@ private fun createConfiguredWebView(
                         if (handled) return
                         handled = true
                         if (!url.isNullOrBlank()) {
-                            onPopupRequested(url)
+                            onPopupRequested(url, isUserGesture)
                         }
                         popupView.stopLoading()
                         popupView.destroy()
@@ -2157,6 +2207,74 @@ private fun ExpressiveWavyProgressBar(
                 style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
             )
         }
+    }
+}
+
+private val DANGEROUS_SCHEMES = setOf("javascript", "file", "content", "data", "blob", "about")
+private val SUSPICIOUS_AD_TLDS = setOf(
+    "cfd", "sbs", "cyou", "buzz", "click", "icu", "rest", "quest", "bond",
+    "gq", "ml", "cf", "tk", "ga",
+)
+private val SUSPICIOUS_REDIRECT_PREFIXES = listOf("/cx/", "/afu.php", "/pop/", "/clk/", "/redirect/")
+
+private fun isSuspiciousAdPopupUrl(url: String): Boolean {
+    val uri = try {
+        URI(url.trim())
+    } catch (_: Exception) {
+        return false
+    }
+    val host = uri.host?.lowercase() ?: return false
+    val tld = host.substringAfterLast('.', missingDelimiterValue = "")
+    val path = uri.rawPath.orEmpty()
+    val lowerPath = path.lowercase()
+    if (tld in SUSPICIOUS_AD_TLDS) {
+        if (SUSPICIOUS_REDIRECT_PREFIXES.any { lowerPath.startsWith(it) || lowerPath.contains(it) }) {
+            return true
+        }
+        if (hasHighEntropyPathSegment(path, minLength = 28)) return true
+    }
+    return hasHighEntropyPathSegment(path, minLength = 56)
+}
+
+private fun hasHighEntropyPathSegment(path: String, minLength: Int): Boolean {
+    for (segment in path.split('/')) {
+        if (segment.length < minLength) continue
+        val hasUpper = segment.any { it.isUpperCase() }
+        val hasLower = segment.any { it.isLowerCase() }
+        val hasDigit = segment.any { it.isDigit() }
+        val hasJunk = segment.any { it == '*' || it == '_' }
+        if (listOf(hasUpper, hasLower, hasDigit, hasJunk).count { it } >= 3) return true
+    }
+    return false
+}
+
+private fun isExternalAppScheme(url: String): Boolean {
+    val scheme = try {
+        URI(url.trim()).scheme?.lowercase() ?: return false
+    } catch (_: Exception) {
+        return false
+    }
+    return scheme != "http" && scheme != "https" && scheme !in DANGEROUS_SCHEMES
+}
+
+private fun launchExternalAppUrl(context: Context, url: String): Boolean {
+    return try {
+        val intent = if (url.startsWith("intent:", ignoreCase = true)) {
+            Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                component = null
+                selector = null
+            }
+        } else {
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+            }
+        }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        true
+    } catch (_: Exception) {
+        false
     }
 }
 

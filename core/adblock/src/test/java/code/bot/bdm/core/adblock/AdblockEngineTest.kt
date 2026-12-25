@@ -124,6 +124,22 @@ class AdblockEngineTest {
                 adblockEngine = engine,
             )
         )
+        assertTrue(
+            NavigationGuard.shouldBlockPopup(
+                targetUrl = "https://lc.ribzubacrche.cfd/cx/3i3MSBXsrbb70EpimlZ8uTqDs8wGbChOjalpGbGhBn2kPWW*xuCI1vdAt0E0aDjV8PYWt1BkXBmfSXZTWJi2QjaPPIHkYn6A17Wd_hp_cFqwBTRoFq",
+                pageUrl = "https://example.com/",
+                isUserGesture = true,
+                adblockEngine = engine,
+            )
+        )
+        assertFalse(
+            NavigationGuard.shouldBlockPopup(
+                targetUrl = "https://m4ulinks.xyz/number/33297",
+                pageUrl = "https://example.com/",
+                isUserGesture = true,
+                adblockEngine = engine,
+            )
+        )
     }
 
     @Test

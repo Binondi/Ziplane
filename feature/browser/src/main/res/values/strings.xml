@@ -68,4 +68,7 @@
     <string name="browser_ctx_download_image">Download image</string>
     <string name="browser_ctx_copy_image">Copy image address</string>
     <string name="browser_ctx_link_copied">Link copied to clipboard</string>
+    <string name="browser_external_app_prompt">Open external app?</string>
+    <string name="browser_external_app_open">Open</string>
+    <string name="browser_external_app_failed">No app found to handle this link.</string>
 </resources>

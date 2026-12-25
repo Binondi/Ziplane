@@ -5,7 +5,7 @@
   <p><strong>Downloads, on the fast lane.</strong></p>
   <p>Open-source Android download manager with a built-in ad-blocking browser.</p>
   <p>
-    <a href="https://github.com/Binondi/Ziplane/releases"><img src="https://img.shields.io/badge/version-v1.0-000000?style=flat-square&labelColor=2a2a2a" alt="Version" /></a>
+    <a href="https://github.com/Binondi/Ziplane/releases"><img src="https://img.shields.io/badge/version-v1.2-000000?style=flat-square&labelColor=2a2a2a" alt="Version" /></a>
     <a href="https://github.com/Binondi/Ziplane/releases"><img src="https://img.shields.io/badge/downloads-100%2B-000000?style=flat-square&labelColor=2a2a2a" alt="Downloads" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-000000?style=flat-square&labelColor=2a2a2a" alt="License" /></a>
     <img src="https://img.shields.io/badge/android-8.0%2B-000000?style=flat-square&labelColor=2a2a2a" alt="Android 8.0+" />
