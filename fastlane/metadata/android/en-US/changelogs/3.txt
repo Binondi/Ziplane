@@ -1,0 +1,6 @@
+- Smarter popup blocker: auto-blocks suspicious ad-redirect popups while allowing genuine user-clicked new-tab links
+- Added Snackbar confirmation with Open action when a site requests an external app
+- Added Support section in Settings with GitHub Sponsors, PayPal, Buy Me a Coffee, Ko-fi, and UPI (India) icons
+- Added first-time download folder prompt with step-by-step guide
+- Browser shortcut icon now matches the Ziplane app logo
+- Added Compose previews across screens
